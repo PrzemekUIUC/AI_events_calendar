@@ -333,111 +333,111 @@
   </footer>
 
   <script>
-  let EVENTS = [];
-  let activeCategory = "all";
-
-  const grid = document.getElementById("eventsGrid");
-  const searchInput = document.getElementById("searchInput");
-  const formatSelect = document.getElementById("formatSelect");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-
-  function normalizeEvent(ev) {
-    return {
-      title: ev.title || "Untitled UIUC Event",
-      dateLabel: ev.dateLabel || ev.date || "Upcoming",
-      time: ev.time || "",
-      location: ev.location || "See official listing",
-      format: ev.format || "In-Person",
-      category: ev.category === "genai" ? "genai" : "ai",
-      categoryLabel: ev.categoryLabel || (ev.category === "genai" ? "Core GenAI" : "Broader AI"),
-      host: ev.host || ev.source || "UIUC Calendar",
-      speaker: ev.speaker || "",
-      description: ev.description || "",
-      url: ev.url || "https://calendars.illinois.edu/"
-    };
-  }
-
-  function updateStats(payload) {
-    const total = EVENTS.length;
-    const genaiCount = EVENTS.filter(e => e.category === "genai").length;
-    const aiCount = total - genaiCount;
-
-    document.getElementById("count-total").textContent = total;
-    document.getElementById("count-genai").textContent = genaiCount;
-
-    document.querySelector('[data-cat="all"]').textContent = `All (${total})`;
-    document.querySelector('[data-cat="genai"]').textContent = `Core GenAI & LLMs (${genaiCount})`;
-    document.querySelector('[data-cat="ai"]').textContent = `Broader AI (${aiCount})`;
-
-    if (payload.window_start && payload.window_end) {
-      const sub = document.querySelector(".subtitle");
-      sub.innerHTML = `Verified generative AI, LLM, and broader artificial intelligence events scoured from official University of Illinois Urbana-Champaign calendars for <strong>${payload.window_start} – ${payload.window_end}</strong>.`;
+    let EVENTS = [];
+    let activeCategory = "all";
+  
+    const grid = document.getElementById("eventsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const formatSelect = document.getElementById("formatSelect");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+  
+    function normalizeEvent(ev) {
+      return {
+        title: ev.title || "Untitled UIUC Event",
+        dateLabel: ev.dateLabel || ev.date || "Upcoming",
+        time: ev.time || "",
+        location: ev.location || "See official listing",
+        format: ev.format || "In-Person",
+        category: ev.category === "genai" ? "genai" : "ai",
+        categoryLabel: ev.categoryLabel || (ev.category === "genai" ? "Core GenAI" : "Broader AI"),
+        host: ev.host || ev.source || "UIUC Calendar",
+        speaker: ev.speaker || "",
+        description: ev.description || "",
+        url: ev.url || "https://calendars.illinois.edu/"
+      };
     }
-  }
-
-  function renderEvents() {
-    const q = searchInput.value.trim().toLowerCase();
-    const fmt = formatSelect.value;
-
-    const filtered = EVENTS.filter(ev => {
-      const matchesCat = activeCategory === "all" || ev.category === activeCategory;
-      const matchesFmt = fmt === "all" || ev.format === fmt;
-      const haystack = `${ev.title} ${ev.host} ${ev.speaker} ${ev.location} ${ev.description} ${ev.categoryLabel}`.toLowerCase();
-      return matchesCat && matchesFmt && (!q || haystack.includes(q));
-    });
-
-    if (!filtered.length) {
-      grid.innerHTML = `<div class="empty-state">No UIUC events match your current filters.</div>`;
-      return;
+  
+    function updateStats(payload) {
+      const total = EVENTS.length;
+      const genaiCount = EVENTS.filter(e => e.category === "genai").length;
+      const aiCount = total - genaiCount;
+  
+      document.getElementById("count-total").textContent = total;
+      document.getElementById("count-genai").textContent = genaiCount;
+  
+      document.querySelector('[data-cat="all"]').textContent = `All (${total})`;
+      document.querySelector('[data-cat="genai"]').textContent = `Core GenAI & LLMs (${genaiCount})`;
+      document.querySelector('[data-cat="ai"]').textContent = `Broader AI (${aiCount})`;
+  
+      if (payload.window_start && payload.window_end) {
+        const sub = document.querySelector(".subtitle");
+        sub.innerHTML = `Verified generative AI, LLM, and broader artificial intelligence events scoured from official University of Illinois Urbana-Champaign calendars for <strong>${payload.window_start} – ${payload.window_end}</strong>.`;
+      }
     }
-
-    grid.innerHTML = filtered.map(ev => `
-      <article class="card ${ev.category}">
-        <div class="card-top">
-          <span class="date-badge">${ev.dateLabel}${ev.time ? ` • ${ev.time}` : ""}</span>
-          <span class="tag ${ev.category}">${ev.categoryLabel}</span>
-        </div>
-        <h2>${ev.title}</h2>
-        <div class="meta">
-          <div><strong>Location:</strong> ${ev.location}</div>
-          <div><strong>Host:</strong> ${ev.host}</div>
-          ${ev.speaker ? `<div><strong>Speaker:</strong> ${ev.speaker}</div>` : ""}
-        </div>
-        ${ev.description ? `<p class="desc">${ev.description}</p>` : ""}
-        <div class="card-footer">
-          <span class="format-pill">${ev.format}</span>
-          <a class="event-link" href="${ev.url}" target="_blank" rel="noopener noreferrer">Official Listing &rarr;</a>
-        </div>
-      </article>
-    `).join("");
-  }
-
-  async function init() {
-    try {
-      const res = await fetch("./uiuc_genai_events.json", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const payload = await res.json();
-      EVENTS = (payload.events || []).map(normalizeEvent);
-      updateStats(payload);
-    } catch (err) {
-      grid.innerHTML = `<div class="empty-state">Unable to load <code>uiuc_genai_events.json</code>. Run the GitHub Action or a local web server to view live events.</div>`;
-      return;
+  
+    function renderEvents() {
+      const q = searchInput.value.trim().toLowerCase();
+      const fmt = formatSelect.value;
+  
+      const filtered = EVENTS.filter(ev => {
+        const matchesCat = activeCategory === "all" || ev.category === activeCategory;
+        const matchesFmt = fmt === "all" || ev.format === fmt;
+        const haystack = `${ev.title} ${ev.host} ${ev.speaker} ${ev.location} ${ev.description} ${ev.categoryLabel}`.toLowerCase();
+        return matchesCat && matchesFmt && (!q || haystack.includes(q));
+      });
+  
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No UIUC events match your current filters.</div>`;
+        return;
+      }
+  
+      grid.innerHTML = filtered.map(ev => `
+        <article class="card ${ev.category}">
+          <div class="card-top">
+            <span class="date-badge">${ev.dateLabel}${ev.time ? ` • ${ev.time}` : ""}</span>
+            <span class="tag ${ev.category}">${ev.categoryLabel}</span>
+          </div>
+          <h2>${ev.title}</h2>
+          <div class="meta">
+            <div><strong>Location:</strong> ${ev.location}</div>
+            <div><strong>Host:</strong> ${ev.host}</div>
+            ${ev.speaker ? `<div><strong>Speaker:</strong> ${ev.speaker}</div>` : ""}
+          </div>
+          ${ev.description ? `<p class="desc">${ev.description}</p>` : ""}
+          <div class="card-footer">
+            <span class="format-pill">${ev.format}</span>
+            <a class="event-link" href="${ev.url}" target="_blank" rel="noopener noreferrer">Official Listing &rarr;</a>
+          </div>
+        </article>
+      `).join("");
     }
-    renderEvents();
-  }
-
-  filterButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.dataset.cat;
+  
+    async function init() {
+      try {
+        const res = await fetch("./uiuc_genai_events.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        EVENTS = (payload.events || []).map(normalizeEvent);
+        updateStats(payload);
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-state">Unable to load <code>uiuc_genai_events.json</code>. Run the GitHub Action or a local web server to view live events.</div>`;
+        return;
+      }
       renderEvents();
+    }
+  
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderEvents();
+      });
     });
-  });
-
-  searchInput.addEventListener("input", renderEvents);
-  formatSelect.addEventListener("change", renderEvents);
-  init();
-</script>
+  
+    searchInput.addEventListener("input", renderEvents);
+    formatSelect.addEventListener("change", renderEvents);
+    init();
+  </script>
 </body>
 </html>
