@@ -333,222 +333,111 @@
   </footer>
 
   <script>
-    const EVENTS = [
-      {
-        title: "ILL INI Showcase 2026",
-        dateLabel: "Tue–Wed, Dec 1–2",
-        time: "12:00 – 2:00 PM",
-        location: "ECEB Lobby & CSL Lobby",
-        format: "In-Person",
-        category: "ai",
-        categoryLabel: "AI Research",
-        host: "Dept. of ECE & Coordinated Science Lab",
-        speaker: "UIUC Faculty & Students (Contact: Romit Roy Choudhury)",
-        description: "Two-day poster showcase featuring UIUC research presented at leading 2026 AI conferences including ICML, ICLR, and NeurIPS. No registration required to attend.",
-        url: "https://calendars.illinois.edu/detail/6585?eventId=33566823"
-      },
-      {
-        title: "AI Builder Meet-Up: Build Your Own Teaching Tools With AI",
-        dateLabel: "Wed, Dec 2",
-        time: "3:00 – 5:00 PM",
-        location: "2406 Siebel Center for Computer Science",
-        format: "In-Person",
-        category: "genai",
-        categoryLabel: "Core GenAI",
-        host: "Educators Who Build",
-        speaker: "Facilitated by Geoffrey Challen",
-        description: "Hands-on session for instructors across all fields (including humanities and arts) to build custom teaching tools with AI. No coding required—describe what you want, build live, and demo. Bring a laptop.",
-        url: "https://calendars.illinois.edu/detail/7604?eventId=33567462"
-      },
-      {
-        title: "Prelim Exam: Rethinking Collective Communication on CXL Type-2 Accelerators for Distributed LLM Inference",
-        dateLabel: "Wed, Dec 2",
-        time: "4:00 – 6:00 PM",
-        location: "Coordinated Science Laboratory 221",
-        format: "In-Person",
-        category: "genai",
-        categoryLabel: "LLM Systems",
-        host: "Department of Electrical & Computer Engineering",
-        speaker: "Nachuan Wang",
-        description: "ECE preliminary examination seminar focused on hardware-level collective communication architecture for distributed Large Language Model (LLM) inference.",
-        url: "https://calendars.illinois.edu/detail/2568?eventId=33566790"
-      },
-      {
-        title: "Using AI as a Tool, Not a Shortcut: AI Integration in RST 460's Event Planning Process",
-        dateLabel: "Thu, Dec 3",
-        time: "10:00 – 11:00 AM",
-        location: "Armory Room 182 & Zoom",
-        format: "Hybrid",
-        category: "genai",
-        categoryLabel: "Core GenAI",
-        host: "CITL — AI Horizons Series",
-        speaker: "Prof. Sarah Agate",
-        description: "Part of CITL's GenAI lecture series. Shares assignment design rationale and preliminary student data on integrating AI into RST 460's event planning workflow—what students find useful, confusing, or surprising.",
-        url: "https://calendars.illinois.edu/detail/8416?eventId=33562614"
-      },
-      {
-        title: "IMMERSE Seminar: May the Force Be with Your Pixels",
-        dateLabel: "Thu, Dec 3",
-        time: "4:00 – 5:00 PM",
-        location: "2405 Siebel Center & Zoom",
-        format: "Hybrid",
-        category: "genai",
-        categoryLabel: "Generative Models",
-        host: "IMMERSE Center for Immersive Computing",
-        speaker: "Prof. Shenlong Wang",
-        description: "Explores physical world models connecting pixels to explicit 3D state and dynamics, integrating physical simulation with generative models for interactive, physically grounded visual experiences. Refreshments provided.",
-        url: "https://calendars.illinois.edu/detail/7097?eventId=33539653"
-      },
-      {
-        title: "ASRM Seminar: Designing an Evidence-Based Generative AI Course for Actuarial Science Students",
-        dateLabel: "Fri, Dec 4",
-        time: "2:00 PM",
-        location: "Campus Instructional Facility (CIF) 4036",
-        format: "In-Person",
-        category: "genai",
-        categoryLabel: "Core GenAI",
-        host: "Actuarial Science and Risk Management (ASRM)",
-        speaker: "Jeffrey Zheng",
-        description: "Examines how Generative AI is reshaping university classrooms and actuarial practice, presenting an evidence-based curriculum framework for actuarial science students.",
-        url: "https://calendars.illinois.edu/detail/6991?eventId=33567696"
-      },
-      {
-        title: "Machine Learning Seminar: Can LLMs Write the Rules? Auto-Formalizing Neuro-Symbolic Predictors",
-        dateLabel: "Fri, Dec 4",
-        time: "2:00 PM",
-        location: "Online",
-        format: "Online",
-        category: "genai",
-        categoryLabel: "Core LLMs",
-        host: "Siebel School of Computing and Data Science",
-        speaker: "Samuele Bortolotti (University of Trento)",
-        description: "Investigates using open-weight Large Language Models to auto-formalize neuro-symbolic rules so neural predictors stay aligned with prior domain knowledge.",
-        url: "https://calendars.illinois.edu/detail/2568?eventId=33567791"
-      },
-      {
-        title: "Creating Authentic, AI-Powered Emerging Technology With and For Deaf Signing Students",
-        dateLabel: "Tue, Dec 8",
-        time: "12:00 – 1:00 PM",
-        location: "Online (Zoom — Free Registration)",
-        format: "Online",
-        category: "ai",
-        categoryLabel: "AI & Accessibility",
-        host: "ITEL / College of Education",
-        speaker: "Dr. Lorna Quandt (Gallaudet University)",
-        description: "Highlights three research projects building equitable, AI-powered emerging technologies grounded in deaf signing students' language, experiences, and priorities.",
-        url: "https://www.calendars.illinois.edu/detail/7?eventId=33567499"
-      },
-      {
-        title: "AI and Research: Public Forum",
-        dateLabel: "Wed, Dec 9",
-        time: "3:00 PM",
-        location: "CSL 141",
-        format: "In-Person",
-        category: "ai",
-        categoryLabel: "Campus Forum",
-        host: "Coordinated Science Lab (Decision & Control Group)",
-        speaker: "Yuliy Baryshnikov, Daniel Liberzon, Max Raginsky",
-        description: "Open campus forum discussing the expanding role of AI in academic research and its implications for education and careers.",
-        url: "https://calendars.illinois.edu/detail/2568?eventId=33567687"
-      },
-      {
-        title: "December NCSA Colloquium: Integrating Biophysical Interactions into AI-Guided Drug Discovery",
-        dateLabel: "Thu, Dec 10",
-        time: "2:00 PM",
-        location: "NCSA Building Room 1040 & Online",
-        format: "Hybrid",
-        category: "ai",
-        categoryLabel: "AI for Science",
-        host: "National Center for Supercomputing Applications (NCSA)",
-        speaker: "Diwakar Shukla",
-        description: "Monthly NCSA Colloquium highlighting biophysical modeling combined with AI-guided drug discovery pipelines.",
-        url: "https://calendars.illinois.edu/detail/7097?eventId=33567259"
-      },
-      {
-        title: "Data + AI User Group — December",
-        dateLabel: "Fri, Dec 11",
-        time: "12:00 – 1:00 PM",
-        location: "EnterpriseWorks, 60 Hazelwood Drive",
-        format: "In-Person",
-        category: "ai",
-        categoryLabel: "Community Meetup",
-        host: "UIUC Research Park / NCSA",
-        speaker: "Research Park Data + AI Community",
-        description: "Monthly free meetup (registration required) bringing together researchers, students, and industry practitioners to explore AI and real-world applications.",
-        url: "https://calendars.illinois.edu/detail/3462?eventId=33539398"
-      },
-      {
-        title: "Prelim Exam: Rethinking Neural Processing Unit Architecture for AI Cloud",
-        dateLabel: "Fri, Dec 11",
-        time: "2:00 – 4:00 PM",
-        location: "Coordinated Science Laboratory 221",
-        format: "In-Person",
-        category: "ai",
-        categoryLabel: "AI Hardware",
-        host: "Department of Electrical & Computer Engineering",
-        speaker: "Yuqi Xue",
-        description: "ECE preliminary examination seminar exploring cross-layer Neural Processing Unit (NPU) architecture design for AI cloud infrastructure.",
-        url: "https://calendars.illinois.edu/detail/3946?eventId=33566792"
-      }
-    ];
+  let EVENTS = [];
+  let activeCategory = "all";
 
-    const grid = document.getElementById("eventsGrid");
-    const searchInput = document.getElementById("searchInput");
-    const formatSelect = document.getElementById("formatSelect");
-    const filterButtons = document.querySelectorAll(".filter-btn");
+  const grid = document.getElementById("eventsGrid");
+  const searchInput = document.getElementById("searchInput");
+  const formatSelect = document.getElementById("formatSelect");
+  const filterButtons = document.querySelectorAll(".filter-btn");
 
-    let activeCategory = "all";
+  function normalizeEvent(ev) {
+    return {
+      title: ev.title || "Untitled UIUC Event",
+      dateLabel: ev.dateLabel || ev.date || "Upcoming",
+      time: ev.time || "",
+      location: ev.location || "See official listing",
+      format: ev.format || "In-Person",
+      category: ev.category === "genai" ? "genai" : "ai",
+      categoryLabel: ev.categoryLabel || (ev.category === "genai" ? "Core GenAI" : "Broader AI"),
+      host: ev.host || ev.source || "UIUC Calendar",
+      speaker: ev.speaker || "",
+      description: ev.description || "",
+      url: ev.url || "https://calendars.illinois.edu/"
+    };
+  }
 
-    function renderEvents() {
-      const q = searchInput.value.trim().toLowerCase();
-      const fmt = formatSelect.value;
+  function updateStats(payload) {
+    const total = EVENTS.length;
+    const genaiCount = EVENTS.filter(e => e.category === "genai").length;
+    const aiCount = total - genaiCount;
 
-      const filtered = EVENTS.filter(ev => {
-        const matchesCat = activeCategory === "all" || ev.category === activeCategory;
-        const matchesFmt = fmt === "all" || ev.format === fmt;
-        const haystack = `${ev.title} ${ev.host} ${ev.speaker} ${ev.location} ${ev.description} ${ev.categoryLabel}`.toLowerCase();
-        const matchesQuery = !q || haystack.includes(q);
-        return matchesCat && matchesFmt && matchesQuery;
-      });
+    document.getElementById("count-total").textContent = total;
+    document.getElementById("count-genai").textContent = genaiCount;
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">No UIUC events match your current filters.</div>`;
-        return;
-      }
+    document.querySelector('[data-cat="all"]').textContent = `All (${total})`;
+    document.querySelector('[data-cat="genai"]').textContent = `Core GenAI & LLMs (${genaiCount})`;
+    document.querySelector('[data-cat="ai"]').textContent = `Broader AI (${aiCount})`;
 
-      grid.innerHTML = filtered.map(ev => `
-        <article class="card ${ev.category}">
-          <div class="card-top">
-            <span class="date-badge">${ev.dateLabel} • ${ev.time}</span>
-            <span class="tag ${ev.category}">${ev.categoryLabel}</span>
-          </div>
-          <h2>${ev.title}</h2>
-          <div class="meta">
-            <div><strong>Location:</strong> ${ev.location}</div>
-            <div><strong>Host:</strong> ${ev.host}</div>
-            <div><strong>Speaker:</strong> ${ev.speaker}</div>
-          </div>
-          <p class="desc">${ev.description}</p>
-          <div class="card-footer">
-            <span class="format-pill">${ev.format}</span>
-            <a class="event-link" href="${ev.url}" target="_blank" rel="noopener noreferrer">Official Listing &rarr;</a>
-          </div>
-        </article>
-      `).join("");
+    if (payload.window_start && payload.window_end) {
+      const sub = document.querySelector(".subtitle");
+      sub.innerHTML = `Verified generative AI, LLM, and broader artificial intelligence events scoured from official University of Illinois Urbana-Champaign calendars for <strong>${payload.window_start} – ${payload.window_end}</strong>.`;
     }
+  }
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.cat;
-        renderEvents();
-      });
+  function renderEvents() {
+    const q = searchInput.value.trim().toLowerCase();
+    const fmt = formatSelect.value;
+
+    const filtered = EVENTS.filter(ev => {
+      const matchesCat = activeCategory === "all" || ev.category === activeCategory;
+      const matchesFmt = fmt === "all" || ev.format === fmt;
+      const haystack = `${ev.title} ${ev.host} ${ev.speaker} ${ev.location} ${ev.description} ${ev.categoryLabel}`.toLowerCase();
+      return matchesCat && matchesFmt && (!q || haystack.includes(q));
     });
 
-    searchInput.addEventListener("input", renderEvents);
-    formatSelect.addEventListener("change", renderEvents);
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state">No UIUC events match your current filters.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(ev => `
+      <article class="card ${ev.category}">
+        <div class="card-top">
+          <span class="date-badge">${ev.dateLabel}${ev.time ? ` • ${ev.time}` : ""}</span>
+          <span class="tag ${ev.category}">${ev.categoryLabel}</span>
+        </div>
+        <h2>${ev.title}</h2>
+        <div class="meta">
+          <div><strong>Location:</strong> ${ev.location}</div>
+          <div><strong>Host:</strong> ${ev.host}</div>
+          ${ev.speaker ? `<div><strong>Speaker:</strong> ${ev.speaker}</div>` : ""}
+        </div>
+        ${ev.description ? `<p class="desc">${ev.description}</p>` : ""}
+        <div class="card-footer">
+          <span class="format-pill">${ev.format}</span>
+          <a class="event-link" href="${ev.url}" target="_blank" rel="noopener noreferrer">Official Listing &rarr;</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  async function init() {
+    try {
+      const res = await fetch("./uiuc_genai_events.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      EVENTS = (payload.events || []).map(normalizeEvent);
+      updateStats(payload);
+    } catch (err) {
+      grid.innerHTML = `<div class="empty-state">Unable to load <code>uiuc_genai_events.json</code>. Run the GitHub Action or a local web server to view live events.</div>`;
+      return;
+    }
     renderEvents();
-  </script>
+  }
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderEvents();
+    });
+  });
+
+  searchInput.addEventListener("input", renderEvents);
+  formatSelect.addEventListener("change", renderEvents);
+  init();
+</script>
 </body>
 </html>
