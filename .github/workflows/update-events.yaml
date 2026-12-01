@@ -11,7 +11,7 @@ on:
       - "index.html"
       - "uiuc_genai_agent.py"
       - "requirements.txt"
-      - ".github/workflows/update-events.yml"
+      - ".github/workflows/update-events.yaml"
 
 permissions:
   contents: read
